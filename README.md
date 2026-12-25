@@ -13,7 +13,7 @@ An interactive educational guide to the exploration geotechnician role: drill co
 - An eight-step chain-of-custody walkthrough.
 - Safety and data discipline notes covering core saws, remote field work, database validation, and GIS records.
 
-A companion [quiz](https://neilbeckwith.github.io/geotech-mining/quiz.html) offers Light (first principles) and Heavy (technical) levels, ten questions each, drawn from the guide calculators and methods. Questions arrive from a shared server-side gateway with a Cloudflare Turnstile human check, server grading, first pick locked, and attempted and completed counts by level labelled as the all-visitors running total. Turnstile protects the quiz endpoints the site serves; public repository source stays readable through GitHub.
+A companion [quiz](https://neilbeckwith.github.io/geotech-mining/quiz.html) offers Light and Heavy levels, ten questions each, drawn from the guide calculators and methods. Questions arrive from a shared server-side gateway with a Cloudflare Turnstile human check, server grading, and first pick locked. Turnstile protects the quiz endpoints the site serves; public repository source stays readable through GitHub.
 
 ## Methods and sources
 
