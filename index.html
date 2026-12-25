@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geotechnician in Exploration Mining | Core, QA/QC, and Data</title>
+<meta name="description" content="Interactive guide to the exploration geotechnician role: drill core handling and logging, rock quality designation, sampling quality assurance and quality control, chain of custody, safety, and geological data.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'">
+<style>
+:root{--bg:#f4f1ea;--surface:#fffdf8;--ink:#1d2420;--muted:#4c5a52;--accent:#8a5a12;--accent2:#14532d;--border:#cbbfa8;--focus:#0b5cad}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:10}
+.skip-link:focus{left:0}
+a{color:var(--accent2);text-underline-offset:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1020px;margin:0 auto;padding:1rem 1rem 3rem}
+header.hero{padding:2rem 0 1rem}
+.over{text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--accent);margin:0}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.12;margin:.4rem 0}
+.lede{font-size:1.12rem;color:var(--muted);max-width:44rem}
+.quiz-cta{display:inline-block;background:var(--accent2);color:#fff;padding:.8rem 1.3rem;border-radius:.6rem;font-weight:700;text-decoration:none;min-height:44px}
+nav.toc{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+nav.toc a{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:.45rem .9rem;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+section{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1.2rem;margin:1.1rem 0}
+h2{margin-top:0;font-size:1.45rem}
+h3{margin-bottom:.3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.card{border:1px solid var(--border);border-radius:.8rem;padding:1rem;background:#fff}
+label{display:block;font-weight:600;margin:.8rem 0 .2rem}
+label .val{font-weight:700;color:var(--accent2)}
+input[type=range]{width:100%;min-height:44px}
+.hint{color:var(--muted);font-size:.92rem;margin:.15rem 0 0}
+.outputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:1rem}
+.out{border:1px solid var(--border);border-radius:.8rem;padding:.8rem;background:#fbf7ee}
+.out .k{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.out .v{font-size:1.6rem;font-weight:800}
+.out .u{color:var(--muted);font-size:.9rem}
+.corebox{display:flex;gap:3px;align-items:stretch;height:64px;margin:1rem 0 .3rem;border:2px solid #6b5a3e;border-radius:.4rem;padding:6px;background:#e9dfc9}
+.piece{border-radius:3px;min-width:4px}
+.sound{background:#7a6a4f}
+.broken{background:#c9b48a;background-image:repeating-linear-gradient(45deg,transparent 0 4px,rgba(90,70,40,.35) 4px 6px)}
+.lost{background:transparent;border:1px dashed #8a7a5c}
+.legend{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem;color:var(--muted)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:.3rem;border:1px solid #6b5a3e}
+.strip{display:flex;flex-wrap:wrap;gap:3px;margin:.8rem 0}
+.cell{width:26px;height:26px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;border:1px solid var(--border);background:#fff}
+.cell.crm{background:#14532d;color:#fff}.cell.blank{background:#0b5cad;color:#fff}.cell.dup{background:#8a5a12;color:#fff}
+ol.flow{padding-left:1.2rem}
+ol.flow li{margin:.55rem 0}
+.check{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem 0}
+.check input{width:24px;height:24px;flex:none;margin-top:.15rem}
+progress{width:100%;height:20px}
+table{border-collapse:collapse;width:100%;margin:.8rem 0}
+th,td{border:1px solid var(--border);padding:.5rem;text-align:left}
+th{background:#f1e9d8}
+.tablewrap{overflow-x:auto}
+footer{color:var(--muted);font-size:.92rem;margin-top:2rem}
+.refs li{margin:.5rem 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="wrap">
+<header class="hero">
+<p class="over">Mineral exploration</p>
+<h1>Geotechnician in Exploration Mining</h1>
+<p class="lede">The geotechnician protects the geological record: drill core, samples, measurements, and data move from the drill site to the laboratory and database with identity, quality checks, and safety controls intact at every handoff.</p>
+<p><a class="quiz-cta" href="quiz.html">Take the quiz</a></p>
+<nav class="toc" aria-label="Page sections">
+<a href="#role">The role</a><a href="#core">Core run calculator</a><a href="#qaqc">QA/QC planner</a><a href="#density">Density calculator</a><a href="#custody">Chain of custody</a><a href="#safety">Safety and data</a><a href="#sources">Sources</a>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+
+<section id="role">
+<h2>The role across one drill program</h2>
+<p>Exploration teams drill diamond core to test a geological target. Geologists interpret the core. The geotechnician keeps the physical core, the sample stream, and the measurements accurate enough for that interpretation and for public disclosure under National Instrument 43-101 (Canadian Securities Administrators, 2011).</p>
+<div class="grid">
+<article class="card"><h3>Drill site</h3><p>Site setup support, drill progress tracking, core box transport, sample movement, and hazard reporting keep the program moving and the record identified from the first metre.</p></article>
+<article class="card"><h3>Core shack</h3><p>Receiving, verifying, orienting, measuring, marking, photographing, and racking core boxes creates the ordered archive every later measurement depends on.</p></article>
+<article class="card"><h3>Geotechnical logging</h3><p>Metre marks, core recovery, rock quality designation (RQD), fracture counts, magnetic susceptibility, and specific gravity turn broken rock into repeatable numbers (Deere &amp; Deere, 1989).</p></article>
+<article class="card"><h3>Sampling and QA/QC</h3><p>Cutting core, bagging and labelling samples, inserting standards, blanks, and duplicates, and dispatching to the laboratory test accuracy, contamination, and precision (Canadian Institute of Mining, Metallurgy and Petroleum [CIM], 2018).</p></article>
+<article class="card"><h3>Data and GIS</h3><p>Database entry, validation checks, collar and survey records, sample inventories, maps, and sections connect each measurement to a place in three dimensions.</p></article>
+<article class="card"><h3>Field programs</h3><p>Soil and stream-sediment sampling, prospecting support, claim work, GPS recording, and equipment care extend the same identity and custody discipline across the property.</p></article>
+</div>
+</section>
+
+<section id="core">
+<h2>Core run calculator: recovery and RQD</h2>
+<p>One core run is one drilling advance. Total core recovery (TCR) is all recovered core divided by the length drilled. RQD counts only sound pieces at least 100 mm long, measured along the centreline, divided by the same drilled length (Deere &amp; Deere, 1989; ASTM International, 2017). Lost core stays in the denominator, so RQD rewards both recovery and intact rock.</p>
+<label for="runLen">Length drilled <span class="val" id="runLenVal"></span></label>
+<input type="range" id="runLen" min="0.5" max="3" step="0.05" value="1.5" aria-describedby="runLenHint">
+<p class="hint" id="runLenHint">Moving this slider sets the denominator for recovery and RQD.</p>
+<label for="recLen">Core recovered <span class="val" id="recLenVal"></span></label>
+<input type="range" id="recLen" min="0" max="3" step="0.05" value="1.35">
+<label for="soundLen">Sound pieces at least 100 mm <span class="val" id="soundLenVal"></span></label>
+<input type="range" id="soundLen" min="0" max="3" step="0.05" value="0.9">
+<label for="fracs">Natural fractures in the run <span class="val" id="fracsVal"></span></label>
+<input type="range" id="fracs" min="0" max="60" step="1" value="9">
+<div class="corebox" id="corebox" role="img" aria-label="Core box illustration showing sound, broken, and lost core shares for the current sliders"></div>
+<p class="legend"><span><span class="sw sound"></span>Sound pieces</span><span><span class="sw broken"></span>Broken recovered core</span><span><span class="sw lost"></span>Lost core</span></p>
+<div class="outputs" aria-live="polite">
+<div class="out"><div class="k">Total core recovery</div><div class="v" id="tcrOut"></div><div class="u">recovered / drilled</div></div>
+<div class="out"><div class="k">RQD</div><div class="v" id="rqdOut"></div><div class="u">sound pieces / drilled</div></div>
+<div class="out"><div class="k">Rock quality class</div><div class="v" id="classOut" style="font-size:1.25rem"></div><div class="u">Deere scale</div></div>
+<div class="out"><div class="k">Fracture frequency</div><div class="v" id="ffOut"></div><div class="u">natural fractures per metre drilled</div></div>
+</div>
+<p class="hint" id="coreNote"></p>
+<div class="tablewrap"><table>
+<caption>RQD classes on the Deere scale</caption>
+<thead><tr><th scope="col">RQD</th><th scope="col">Class</th><th scope="col">Reading</th></tr></thead>
+<tbody>
+<tr><td>Under 25%</td><td>Very poor</td><td>Core arrives mostly as rubble.</td></tr>
+<tr><td>25% to 50%</td><td>Poor</td><td>Short sticks dominate the run.</td></tr>
+<tr><td>50% to 75%</td><td>Fair</td><td>Sound sticks and broken zones mix.</td></tr>
+<tr><td>75% to 90%</td><td>Good</td><td>Most of the run arrives intact.</td></tr>
+<tr><td>90% to 100%</td><td>Excellent</td><td>The run arrives almost entirely as sound core.</td></tr>
+</tbody></table></div>
+<p>Mechanical breaks from drilling and handling fit back together and count as one piece. Natural joints, shears, bedding, and cleavage partings break a piece for RQD (ASTM International, 2017).</p>
+</section>
+
+<section id="qaqc">
+<h2>QA/QC insert planner</h2>
+<p>Quality assurance and quality control (QA/QC) inserts known and repeat samples into the routine stream. Certified reference materials (standards) test accuracy against a known grade. Blanks test contamination. Duplicates test precision at the stage where the sample split (CIM, 2018). Controls travel blind, under ordinary sample numbers, across the full grade range.</p>
+<label for="batch">Routine samples in the batch <span class="val" id="batchVal"></span></label>
+<input type="range" id="batch" min="20" max="400" step="10" value="100">
+<label for="crmRate">Standards insert rate <span class="val" id="crmRateVal"></span></label>
+<input type="range" id="crmRate" min="0" max="10" step="0.5" value="5">
+<label for="blankRate">Blanks insert rate <span class="val" id="blankRateVal"></span></label>
+<input type="range" id="blankRate" min="0" max="10" step="0.5" value="5">
+<label for="dupRate">Duplicates insert rate <span class="val" id="dupRateVal"></span></label>
+<input type="range" id="dupRate" min="0" max="10" step="0.5" value="5">
+<div class="outputs" aria-live="polite">
+<div class="out"><div class="k">Standards</div><div class="v" id="crmOut"></div><div class="u">accuracy checks</div></div>
+<div class="out"><div class="k">Blanks</div><div class="v" id="blankOut"></div><div class="u">contamination checks</div></div>
+<div class="out"><div class="k">Duplicates</div><div class="v" id="dupOut"></div><div class="u">precision checks</div></div>
+<div class="out"><div class="k">Total dispatched</div><div class="v" id="totalOut"></div><div class="u">routine plus controls</div></div>
+</div>
+<p>Sequence preview for the first 60 dispatched samples. S marks a standard, B a blank, D a duplicate, and a dot a routine sample.</p>
+<div class="strip" id="strip" role="img" aria-label="Sample sequence preview showing where standards, blanks, and duplicates sit among routine samples"></div>
+<p class="hint">Insert rates here are planning values from the sliders. Each program sets rates, control limits, and failure responses in its own QA/QC protocol before drilling starts (CIM, 2018).</p>
+</section>
+
+<section id="density">
+<h2>Specific gravity calculator</h2>
+<p>Specific gravity by water immersion compares a core piece weighed in air with the same piece weighed submerged. The difference equals the mass of displaced water, so specific gravity equals mass in air divided by that difference. Density data support tonnage estimates, so each measurement carries the sample identity and interval.</p>
+<label for="massAir">Mass in air <span class="val" id="massAirVal"></span></label>
+<input type="range" id="massAir" min="50" max="2000" step="10" value="540">
+<label for="massWater">Mass submerged <span class="val" id="massWaterVal"></span></label>
+<input type="range" id="massWater" min="0" max="1900" step="10" value="340">
+<div class="outputs" aria-live="polite">
+<div class="out"><div class="k">Displaced water</div><div class="v" id="dispOut"></div><div class="u">grams</div></div>
+<div class="out"><div class="k">Specific gravity</div><div class="v" id="sgOut"></div><div class="u">dimensionless</div></div>
+<div class="out"><div class="k">Density</div><div class="v" id="densOut"></div><div class="u">tonnes per cubic metre</div></div>
+</div>
+<p class="hint" id="sgNote"></p>
+</section>
+
+<section id="custody">
+<h2>Chain of custody, step by step</h2>
+<p>Chain of custody is the documented path of a sample from collection to laboratory result. Tick each step to walk one sample through the system. A mismatch at any handoff stops the process until the record and the physical sample agree again.</p>
+<div id="flowChecks"></div>
+<p><progress id="flowProgress" max="8" value="0" aria-label="Chain of custody steps completed"></progress></p>
+<p class="hint" id="flowNote" aria-live="polite">0 of 8 steps complete.</p>
+</section>
+
+<section id="safety">
+<h2>Safety and data discipline</h2>
+<div class="grid">
+<article class="card"><h3>Core saw and handling</h3><p>Wet cutting controls dust, guards and lockout control the blade, and team lifts control heavy core boxes. Daily equipment checks and hazard reports close the loop.</p></article>
+<article class="card"><h3>Remote field work</h3><p>Check-in schedules, radios, vehicle inspections, weather planning, and personal protective equipment match the terrain, season, and distance from help.</p></article>
+<article class="card"><h3>Database validation</h3><p>Range checks, interval overlap checks, missing-value flags, and assay import reconciliation catch errors while the core and records can still answer questions.</p></article>
+<article class="card"><h3>GIS and spatial records</h3><p>Collar coordinates, downhole surveys, claim boundaries, sample locations, and access tracks share one coordinate system, with metadata stating datum and collection method.</p></article>
+</div>
+<p>Public reporting raises the stakes on every step: National Instrument 43-101 requires disclosure of data verification, sampling, and QA/QC procedures behind technical reports (Canadian Securities Administrators, 2011).</p>
+</section>
+
+<section id="sources">
+<h2>Sources</h2>
+<ul class="refs">
+<li>ASTM International. (2017). <i>Standard test method for determining rock quality designation (RQD) of rock core</i> (ASTM D6032/D6032M-17).</li>
+<li>Canadian Institute of Mining, Metallurgy and Petroleum. (2018). <i>CIM mineral exploration best practice guidelines</i>.</li>
+<li>Canadian Securities Administrators. (2011). <i>National Instrument 43-101: Standards of disclosure for mineral projects</i>.</li>
+<li>Deere, D. U., &amp; Deere, D. W. (1989). Rock quality designation (RQD) after twenty years. In <i>The second international symposium on field measurements in geomechanics</i>. A. A. Balkema.</li>
+</ul>
+<p>Calculator defaults illustrate the methods with round planning values. Program protocols, laboratory certificates, and site procedures govern real measurements.</p>
+</section>
+</main>
+<footer>
+<p>Geotechnician in Exploration Mining build 2026-12-25.1. Educational guide to exploration core, sampling, and data work.</p>
+<p>AI training and text and data mining require prior written permission from Neil Beckwith.</p>
+</footer>
+</div>
+<script>
+"use strict";
+function $(id){return document.getElementById(id);}
+function fmt(x,d){return x.toFixed(d);}
+function core(){
+  var run=parseFloat($("runLen").value);
+  var rec=Math.min(parseFloat($("recLen").value),run);
+  var sound=Math.min(parseFloat($("soundLen").value),rec);
+  var fracs=parseInt($("fracs").value,10);
+  $("runLenVal").textContent=fmt(run,2)+" m";
+  $("recLenVal").textContent=fmt(rec,2)+" m";
+  $("soundLenVal").textContent=fmt(sound,2)+" m";
+  $("fracsVal").textContent=fracs;
+  var tcr=run>0?100*rec/run:0, rqd=run>0?100*sound/run:0;
+  $("tcrOut").textContent=fmt(tcr,1)+"%";
+  $("rqdOut").textContent=fmt(rqd,1)+"%";
+  var cls=rqd<25?"Very poor":rqd<50?"Poor":rqd<75?"Fair":rqd<90?"Good":"Excellent";
+  $("classOut").textContent=cls;
+  $("ffOut").textContent=fmt(run>0?fracs/run:0,1);
+  var broken=Math.max(rec-sound,0), lost=Math.max(run-rec,0);
+  var box=$("corebox"); box.innerHTML="";
+  [[sound,"sound"],[broken,"broken"],[lost,"lost"]].forEach(function(p){
+    if(p[0]<=0)return;
+    var d=document.createElement("div"); d.className="piece "+p[1];
+    d.style.flexGrow=p[0]; box.appendChild(d);
+  });
+  box.setAttribute("aria-label","Core box: "+fmt(sound,2)+" metres sound, "+fmt(broken,2)+" metres broken recovered, "+fmt(lost,2)+" metres lost, from "+fmt(run,2)+" metres drilled.");
+  $("coreNote").textContent="RQD divides by "+fmt(run,2)+" m drilled. Dividing by recovered core instead would read "+fmt(rec>0?100*sound/rec:0,1)+"%, a higher number from the same rock.";
+}
+function qaqc(){
+  var batch=parseInt($("batch").value,10);
+  var rates={crm:parseFloat($("crmRate").value),blank:parseFloat($("blankRate").value),dup:parseFloat($("dupRate").value)};
+  $("batchVal").textContent=batch+" samples";
+  $("crmRateVal").textContent=fmt(rates.crm,1)+"% of routine";
+  $("blankRateVal").textContent=fmt(rates.blank,1)+"% of routine";
+  $("dupRateVal").textContent=fmt(rates.dup,1)+"% of routine";
+  var counts={crm:Math.round(batch*rates.crm/100),blank:Math.round(batch*rates.blank/100),dup:Math.round(batch*rates.dup/100)};
+  $("crmOut").textContent=counts.crm;
+  $("blankOut").textContent=counts.blank;
+  $("dupOut").textContent=counts.dup;
+  var total=batch+counts.crm+counts.blank+counts.dup;
+  $("totalOut").textContent=total;
+  var seq=[],i;
+  var every={crm:counts.crm?Math.max(2,Math.round(total/counts.crm)):0,blank:counts.blank?Math.max(2,Math.round(total/counts.blank)):0,dup:counts.dup?Math.max(2,Math.round(total/counts.dup)):0};
+  for(i=1;i<=Math.min(60,total);i++){
+    var t=".",c="cell";
+    if(every.crm&&i%every.crm===0){t="S";c+=" crm";}
+    else if(every.blank&&i%every.blank===Math.floor(every.blank/2)){t="B";c+=" blank";}
+    else if(every.dup&&i%every.dup===Math.floor(every.dup/3)){t="D";c+=" dup";}
+    seq.push('<span class="'+c+'" aria-hidden="true">'+t+"</span>");
+  }
+  $("strip").innerHTML=seq.join("");
+  $("strip").setAttribute("aria-label","Sequence preview: "+counts.crm+" standards, "+counts.blank+" blanks, and "+counts.dup+" duplicates spread through "+total+" dispatched samples.");
+}
+function density(){
+  var air=parseFloat($("massAir").value);
+  var water=Math.min(parseFloat($("massWater").value),air-10);
+  $("massAirVal").textContent=air+" g";
+  $("massWaterVal").textContent=water+" g";
+  var disp=air-water, sg=disp>0?air/disp:0;
+  $("dispOut").textContent=fmt(disp,0);
+  $("sgOut").textContent=fmt(sg,2);
+  $("densOut").textContent=fmt(sg,2);
+  $("sgNote").textContent="Specific gravity equals "+air+" divided by "+fmt(disp,0)+", giving "+fmt(sg,2)+". Porous or fractured pieces take a wax coat or a stated correction before immersion.";
+}
+var steps=[
+"Collect and label the sample at the drill site or outcrop, with location and interval recorded.",
+"Bag, seal, and log the sample number against the interval in the field record.",
+"Transport core boxes and samples to the core shack with identifiers visible.",
+"Verify boxes against the drill record: hole, run depths, and box order agree.",
+"Photograph, mark, and cut core; the retained half stays as the archive.",
+"Insert standards, blanks, and duplicates under ordinary sample numbers.",
+"Dispatch sealed samples with a signed custody form listing every sample number.",
+"Reconcile laboratory certificates against the dispatch list before assays enter the database."
+];
+var fc=$("flowChecks");
+steps.forEach(function(s,i){
+  var div=document.createElement("div"); div.className="check";
+  var input=document.createElement("input"); input.type="checkbox"; input.id="step"+i;
+  var label=document.createElement("label"); label.htmlFor="step"+i; label.textContent=s; label.style.margin="0"; label.style.fontWeight="400";
+  input.addEventListener("change",flow);
+  div.appendChild(input); div.appendChild(label); fc.appendChild(div);
+});
+function flow(){
+  var done=0,i;
+  for(i=0;i<steps.length;i++){if($("step"+i).checked)done++;}
+  $("flowProgress").value=done;
+  $("flowNote").textContent=done+" of "+steps.length+" steps complete."+(done===steps.length?" Custody record closed: every handoff documented.":"");
+}
+["runLen","recLen","soundLen","fracs"].forEach(function(id){$(id).addEventListener("input",core);});
+["batch","crmRate","blankRate","dupRate"].forEach(function(id){$(id).addEventListener("input",qaqc);});
+["massAir","massWater"].forEach(function(id){$(id).addEventListener("input",density);});
+core();qaqc();density();flow();
+</script>
+</body>
+</html>
