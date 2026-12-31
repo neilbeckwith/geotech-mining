@@ -2,12 +2,13 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
+<script>/* nb-theme: white by default; Night mode choice persists */(function(){try{var t=localStorage.getItem("nb-theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geotechnician in Exploration Mining | Core, QA/QC, and Data</title>
 <meta name="description" content="Interactive guide to the exploration geotechnician role: drill core handling and logging, rock quality designation, sampling quality assurance and quality control, chain of custody, safety, and geological data.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'">
 <style>
-:root{--bg:#f4f1ea;--surface:#fffdf8;--ink:#1d2420;--muted:#4c5a52;--accent:#8a5a12;--accent2:#14532d;--border:#cbbfa8;--focus:#0b5cad}
+:root{--bg:#ffffff;--surface:#fffdf8;--ink:#1d2420;--muted:#4c5a52;--accent:#8a5a12;--accent2:#14532d;--border:#cbbfa8;--focus:#0b5cad}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
 .skip-link{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:10}
@@ -59,9 +60,21 @@ footer{color:var(--muted);font-size:.92rem;margin-top:2rem}
 .refs li{margin:.5rem 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<style id="nb-theme-style">/* nb-theme: white default, Night mode toggle (2026-12-31) */
+:root{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}
+.nb-theme-bar{display:flex;justify-content:flex-end;max-width:1020px;margin:0 auto;padding:10px 16px 0}
+.nb-theme-toggle{font:inherit;font-size:.92rem;font-weight:650;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.nb-theme-toggle:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+html[data-theme="dark"] .nb-theme-toggle{background:rgba(255,255,255,.08)}
+html[data-theme="dark"]{--bg:#171512;--surface:#221f1a;--ink:#f2ead9;--muted:#c9bda6;--accent:#f0b35e;--accent2:#86c79a;--border:#4a4033;--focus:#7cc4ff}
+html[data-theme="dark"] .card{background:var(--surface)}html[data-theme="dark"] .out{background:#2a251c}html[data-theme="dark"] th{background:#332b1e}
+html[data-theme="dark"] .cell:not(.crm):not(.blank):not(.dup){background:var(--surface)}
+html[data-theme="dark"] .quiz-cta{background:#1d6a3a;color:#fff}html[data-theme="dark"] .skip-link{color:#171512}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
+<div class="nb-theme-bar"><button class="nb-theme-toggle" type="button" aria-pressed="false" aria-label="Night mode">Night mode</button></div>
 <div class="wrap">
 <header class="hero">
 <p class="over">Mineral exploration</p>
@@ -287,5 +300,6 @@ function flow(){
 ["massAir","massWater"].forEach(function(id){$(id).addEventListener("input",density);});
 core();qaqc();density();flow();
 </script>
+<script>/* nb-theme toggle */(function(){var b=document.querySelector(".nb-theme-toggle");if(!b)return;function sync(){b.setAttribute("aria-pressed",document.documentElement.getAttribute("data-theme")==="dark"?"true":"false");}sync();b.addEventListener("click",function(){var next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("nb-theme",next);}catch(e){}sync();if(typeof window.update==="function"){try{window.update();}catch(e){}}});})();</script>
 </body>
 </html>
